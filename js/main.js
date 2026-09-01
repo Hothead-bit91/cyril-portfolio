@@ -598,7 +598,8 @@ function showError(
         "true"
     );
 
-    errorElement.textContent = message;
+    errorElement.textContent =
+        message;
 }
 
 
@@ -611,7 +612,8 @@ function clearError(
         "aria-invalid"
     );
 
-    errorElement.textContent = "";
+    errorElement.textContent =
+        "";
 }
 
 
@@ -623,101 +625,118 @@ function isValidEmail(email) {
 }
 
 
+function validateContactForm() {
+
+    let isValid = true;
+
+
+    // =========================
+    // NAME
+    // =========================
+
+    if (
+        nameInput.value.trim().length < 2
+    ) {
+
+        showError(
+            nameInput,
+            document.getElementById(
+                "name-error"
+            ),
+            "Please enter your name."
+        );
+
+        isValid = false;
+
+    } else {
+
+        clearError(
+            nameInput,
+            document.getElementById(
+                "name-error"
+            )
+        );
+
+    }
+
+
+    // =========================
+    // EMAIL
+    // =========================
+
+    if (
+        !isValidEmail(
+            emailInput.value.trim()
+        )
+    ) {
+
+        showError(
+            emailInput,
+            document.getElementById(
+                "email-error"
+            ),
+            "Please enter a valid email address."
+        );
+
+        isValid = false;
+
+    } else {
+
+        clearError(
+            emailInput,
+            document.getElementById(
+                "email-error"
+            )
+        );
+
+    }
+
+
+    // =========================
+    // MESSAGE
+    // =========================
+
+    if (
+        messageInput.value.trim().length < 10
+    ) {
+
+        showError(
+            messageInput,
+            document.getElementById(
+                "message-error"
+            ),
+            "Please enter at least 10 characters."
+        );
+
+        isValid = false;
+
+    } else {
+
+        clearError(
+            messageInput,
+            document.getElementById(
+                "message-error"
+            )
+        );
+
+    }
+
+
+    return isValid;
+}
+
+
+// =========================
+// LOCAL VALIDATION
+// =========================
+
 contactForm.addEventListener(
     "submit",
     (event) => {
 
-        event.preventDefault();
+        if (!validateContactForm()) {
 
-
-        let isValid = true;
-
-
-        // Name
-
-        if (nameInput.value.trim().length < 2) {
-
-            showError(
-                nameInput,
-                document.getElementById(
-                    "name-error"
-                ),
-                "Please enter your name."
-            );
-
-            isValid = false;
-
-        } else {
-
-            clearError(
-                nameInput,
-                document.getElementById(
-                    "name-error"
-                )
-            );
-
-        }
-
-
-        // Email
-
-        if (
-            !isValidEmail(
-                emailInput.value.trim()
-            )
-        ) {
-
-            showError(
-                emailInput,
-                document.getElementById(
-                    "email-error"
-                ),
-                "Please enter a valid email address."
-            );
-
-            isValid = false;
-
-        } else {
-
-            clearError(
-                emailInput,
-                document.getElementById(
-                    "email-error"
-                )
-            );
-
-        }
-
-
-        // Message
-
-        if (
-            messageInput.value.trim().length < 10
-        ) {
-
-            showError(
-                messageInput,
-                document.getElementById(
-                    "message-error"
-                ),
-                "Please enter at least 10 characters."
-            );
-
-            isValid = false;
-
-        } else {
-
-            clearError(
-                messageInput,
-                document.getElementById(
-                    "message-error"
-                )
-            );
-
-        }
-
-
-        if (!isValid) {
+            event.preventDefault();
 
             formStatus.textContent =
                 "Please correct the errors above.";
@@ -733,13 +752,7 @@ contactForm.addEventListener(
 
             }
 
-            return;
-
         }
-
-
-        formStatus.textContent =
-            "Your message is ready to send.";
 
     }
 );

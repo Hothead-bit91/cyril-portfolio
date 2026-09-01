@@ -1087,6 +1087,38 @@ body {
     font-size: 0.85rem;
 }
 
+/* =========================
+   FORM STATUS
+========================= */
+
+.form-success,
+.form-error {
+    margin-bottom: 1rem;
+
+    padding: 0.875rem 1rem;
+
+    border-radius: 0.5rem;
+
+    font-size: 0.95rem;
+}
+
+
+.form-success:empty,
+.form-error:empty {
+    display: none;
+}
+
+
+.form-success {
+    border: 1px solid
+        rgba(34, 197, 94, 0.35);
+}
+
+
+.form-error {
+    border: 1px solid
+        rgba(239, 68, 68, 0.35);
+}
 
 /* =========================
    FOOTER

@@ -783,6 +783,18 @@
 
 
         <!-- Contact Form -->
+        
+        <div
+            class="form-success"
+            data-fs-success
+            aria-live="polite"
+        ></div>
+
+        <div
+            class="form-error"
+            data-fs-error
+            aria-live="assertive"
+        ></div>
 
         <form
             class="contact-form"
@@ -897,6 +909,24 @@
 
     <script
         src="js/main.js"
+        defer
+    ></script>
+
+    <script>
+        window.formspree =
+            window.formspree ||
+            function () {
+                (formspree.q = formspree.q || []).push(arguments);
+            };
+
+        formspree("initForm", {
+            formElement: "#contact-form",
+            formId: "xjyvyajn"
+        });
+    </script>
+
+    <script
+        src="https://unpkg.com/@formspree/ajax@1"
         defer
     ></script>
 
