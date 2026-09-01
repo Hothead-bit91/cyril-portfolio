@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cyrilwambua.dev/sitemap.xml
+Sitemap: https://cyril-portfolio-orcin.vercel.app/sitemap.xml
