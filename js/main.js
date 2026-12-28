@@ -41,24 +41,28 @@ const projects = [
     },
 
     {
-        title: "",
+        title: "Sumerian Kenya Website",
 
-        description: "",
+        description: "Sumerian Kenya is a female-led digital marketing and growth agency based in Nairobi, offering affordable, SME-focused solutions including social media management, website development, graphic design, SEO, and online advertising to help businesses build stronger brands and increase their online visibility.",
 
-        category: "",
+        category: "website",
 
-        technologies: [],
+        technologies: [
+            "Next.js",
+            "Tailwind CSS",
+            "React.js"
+        ],
 
         image: 
-            "",
+            "assets/images/projects/Sumerian Kenya.png",
 
         imageAlt:
-            "",
+            "Sumerian Kenya website designed and developed by Cyril Wambua",
 
         github:
-            "",
+            "https://github.com/Hothead-bit91/sumerian-kenya-website",
 
-        liveDemo: "",
+        liveDemo: "https://www.sumerian.co.ke",
 
         featured: false
         
@@ -476,7 +480,6 @@ const skillGroups = [
             "HTML5",
             "CSS3",
             "JavaScript",
-            "React.js"
         ]
     },
 
@@ -497,7 +500,11 @@ const skillGroups = [
             "Tools and frameworks that improve development workflow.",
 
         skills: [
-            "Tailwind CSS"
+            "Tailwind CSS",
+            "React.js",
+            "Next.js",
+            "Git",
+            "VS Code"
         ]
     }
 ];
